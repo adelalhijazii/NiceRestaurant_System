@@ -1,0 +1,86 @@
+﻿@model NiceRestaurant.Areas.Admin.ViewModels.MasterChefSpecialsViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="text-start">
+            <h1 class="fw-bolder">Edit ChefSpecials</h1>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="MasterChefSpecialsId" />
+    <input type="hidden" asp-for="CreateUser" />
+    <input type="hidden" asp-for="CreateDate" />
+    <div class="row m-0">
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterChefSpecialsTitle" class="form-label"></label>
+                <input asp-for="MasterChefSpecialsTitle" class="form-control" />
+                <span asp-validation-for="MasterChefSpecialsTitle" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterChefSpecialsBreef" class="form-label"></label>
+                <input asp-for="MasterChefSpecialsBreef" class="form-control" />
+                <span asp-validation-for="MasterChefSpecialsBreef" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterChefSpecialsPrice" class="form-label"></label>
+                <input asp-for="MasterChefSpecialsPrice" class="form-control" />
+                <span asp-validation-for="MasterChefSpecialsPrice" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterChefSpecialsNote" class="form-label"></label>
+                <input asp-for="MasterChefSpecialsNote" class="form-control" />
+                <span asp-validation-for="MasterChefSpecialsNote" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterChefSpecialsFile" class="form-label"></label>
+                <input asp-for="MasterChefSpecialsFile" class="form-control" onchange="previewImage(this)" />
+                <span asp-validation-for="MasterChefSpecialsFile" class="text-danger"></span>
+                <input type="hidden" asp-for="MasterChefSpecialsImageUrl" />
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <div class="mt-3">
+                    <img id="preview" src="@(string.IsNullOrEmpty(Model.MasterChefSpecialsImageUrl) ? "" : Url.Content("~/Pictures/MasterChefSpecials/" + Model.MasterChefSpecialsImageUrl))"
+                         class="img-thumbnail" style="max-height: 70px; max-width:70px;" alt="ChefSpecials Image" />
+                </div>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+    </div>
+    <div class="text-end m-3">
+        <input type="submit" value="Save" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-success">Back to List</a>
+    </div>
+</form>
+
+<script>
+    function previewImage(input) {
+        const preview = document.getElementById('preview');
+        const file = input.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+</script>

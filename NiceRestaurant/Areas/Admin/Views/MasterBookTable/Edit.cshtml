@@ -1,0 +1,103 @@
+﻿@model NiceRestaurant.Areas.Admin.ViewModels.MasterBookTableViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="text-start">
+            <h1 class="fw-bolder">Edit BookTable</h1>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="MasterBookTableId" />
+    <input type="hidden" asp-for="CreateUser" />
+    <input type="hidden" asp-for="CreateDate" />
+    <div class="row m-0">
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterBookTableOpeningHoursIcon" class="form-label"></label>
+                <input asp-for="MasterBookTableOpeningHoursIcon" class="form-control" />
+                <span asp-validation-for="MasterBookTableOpeningHoursIcon" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterBookTableOpeningHoursDescription" class="form-label"></label>
+                <textarea asp-for="MasterBookTableOpeningHoursDescription" class="form-control"></textarea>
+                <span asp-validation-for="MasterBookTableOpeningHoursDescription" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterBookTableLocationIcon" class="form-label"></label>
+                <input asp-for="MasterBookTableLocationIcon" class="form-control" />
+                <span asp-validation-for="MasterBookTableLocationIcon" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterBookTableLocationDescription" class="form-label"></label>
+                <textarea asp-for="MasterBookTableLocationDescription" class="form-control"></textarea>
+                <span asp-validation-for="MasterBookTableLocationDescription" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterBookTableCallUsIcon" class="form-label"></label>
+                <input asp-for="MasterBookTableCallUsIcon" class="form-control" />
+                <span asp-validation-for="MasterBookTableCallUsIcon" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterBookTableCallUsDescription" class="form-label"></label>
+                <textarea asp-for="MasterBookTableCallUsDescription" class="form-control"></textarea>
+                <span asp-validation-for="MasterBookTableCallUsDescription" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterBookTableFile" class="form-label"></label>
+                <input asp-for="MasterBookTableFile" class="form-control" onchange="previewImage(this)" />
+                <span asp-validation-for="MasterBookTableFile" class="text-danger"></span>
+                <input type="hidden" asp-for="MasterBookTableImageUrl" />
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <div class="mt-3">
+                    <img id="preview" src="@(string.IsNullOrEmpty(Model.MasterBookTableImageUrl) ? "" : Url.Content("~/Pictures/MasterBookTable/" + Model.MasterBookTableImageUrl))"
+                         class="img-thumbnail" style="max-height: 70px; max-width:70px;" alt="BookTable Image" />
+                </div>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+    </div>
+    <div class="text-end m-3">
+        <input type="submit" value="Save" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-success">Back to List</a>
+    </div>
+</form>
+
+<script>
+    function previewImage(input) {
+        const preview = document.getElementById('preview');
+        const file = input.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+</script>

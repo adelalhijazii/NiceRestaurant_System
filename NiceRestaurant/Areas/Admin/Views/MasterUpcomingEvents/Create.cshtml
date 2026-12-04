@@ -1,0 +1,66 @@
+﻿@model NiceRestaurant.Areas.Admin.ViewModels.MasterUpcomingEventsViewModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="text-start">
+            <h1 class="fw-bolder">New UpcomingEvents</h1>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input asp-for="MasterUpcomingEventsId" class="form-control" type="hidden" value="0" />
+    <div class="row m-0">
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterUpcomingEventsTitle" class="form-label"></label>
+                <input asp-for="MasterUpcomingEventsTitle" class="form-control" placeholder="Enter Title" />
+                <span asp-validation-for="MasterUpcomingEventsTitle" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterUpcomingEventsBreef" class="form-label"></label>
+                <input asp-for="MasterUpcomingEventsBreef" class="form-control" placeholder="Enter Breef" />
+                <span asp-validation-for="MasterUpcomingEventsBreef" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterUpcomingEventsDescription" class="form-label"></label>
+                <textarea asp-for="MasterUpcomingEventsDescription" class="form-control" placeholder="Enter Description"> </textarea>
+                <span asp-validation-for="MasterUpcomingEventsDescription" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterUpcomingEventsUrl" class="form-label"></label>
+                <input asp-for="MasterUpcomingEventsUrl" class="form-control" placeholder="Enter Url" />
+                <span asp-validation-for="MasterUpcomingEventsUrl" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterUpcomingEventsDate" class="form-label"></label>
+                <input asp-for="MasterUpcomingEventsDate" class="form-control" placeholder="Enter Date" />
+                <span asp-validation-for="MasterUpcomingEventsDate" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterUpcomingEventsFile" class="form-label"></label>
+                <input asp-for="MasterUpcomingEventsFile" type="file" class="form-control" />
+                <span asp-validation-for="MasterUpcomingEventsFile" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="text-end m-3">
+        <input type="submit" value="Create" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-success">Back to List</a>
+    </div>
+</form>

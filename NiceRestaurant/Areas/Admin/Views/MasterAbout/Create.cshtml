@@ -1,0 +1,90 @@
+﻿@model NiceRestaurant.Areas.Admin.ViewModels.MasterAboutViewModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="text-start">
+            <h1 class="fw-bolder">New About</h1>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input asp-for="MasterAboutId" class="form-control" type="hidden" value="0" />
+    <div class="row m-0">
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutTitle" class="form-label"></label>
+                <input asp-for="MasterAboutTitle" class="form-control" placeholder="Enter Title" />
+                <span asp-validation-for="MasterAboutTitle" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutBreef" class="form-label"></label>
+                <input asp-for="MasterAboutBreef" class="form-control" placeholder="Enter Breef" />
+                <span asp-validation-for="MasterAboutBreef" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutDescription" class="form-label"></label>
+                <textarea asp-for="MasterAboutDescription" class="form-control" placeholder="Enter Description"></textarea>
+                <span asp-validation-for="MasterAboutDescription" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutChefFile" class="form-label"></label>
+                <input asp-for="MasterAboutChefFile" type="file" class="form-control" />
+                <span asp-validation-for="MasterAboutChefFile" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-8 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutChefTitle" class="form-label"></label>
+                <input asp-for="MasterAboutChefTitle" class="form-control" placeholder="Enter Title" />
+                <span asp-validation-for="MasterAboutChefTitle" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutChefBreef" class="form-label"></label>
+                <input asp-for="MasterAboutChefBreef" class="form-control" placeholder="Enter Breef" />
+                <span asp-validation-for="MasterAboutChefBreef" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutDate" class="form-label"></label>
+                <input asp-for="MasterAboutDate" class="form-control" placeholder="Enter Date" />
+                <span asp-validation-for="MasterAboutDate" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutFile1" class="form-label"></label>
+                <input asp-for="MasterAboutFile1" type="file" class="form-control" />
+                <span asp-validation-for="MasterAboutFile1" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-8 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutFile2" class="form-label"></label>
+                <input asp-for="MasterAboutFile2" type="file" class="form-control" />
+                <span asp-validation-for="MasterAboutFile2" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-8 mb-3"></div>
+    </div>
+    <div class="text-end m-3">
+        <input type="submit" value="Create" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-success">Back to List</a>
+    </div>
+</form>

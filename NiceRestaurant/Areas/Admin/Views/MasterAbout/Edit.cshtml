@@ -1,0 +1,160 @@
+﻿@model NiceRestaurant.Areas.Admin.ViewModels.MasterAboutViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="text-start">
+            <h1 class="fw-bolder">Edit About</h1>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="MasterAboutId" />
+    <input type="hidden" asp-for="CreateUser" />
+    <input type="hidden" asp-for="CreateDate" />
+    <div class="row m-0">
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutTitle" class="form-label"></label>
+                <input asp-for="MasterAboutTitle" class="form-control" />
+                <span asp-validation-for="MasterAboutTitle" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutBreef" class="form-label"></label>
+                <input asp-for="MasterAboutBreef" class="form-control" />
+                <span asp-validation-for="MasterAboutBreef" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutDescription" class="form-label"></label>
+                <textarea asp-for="MasterAboutDescription" class="form-control"></textarea>
+                <span asp-validation-for="MasterAboutDescription" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutChefFile" class="form-label"></label>
+                <input asp-for="MasterAboutChefFile" class="form-control" onchange="previewchefImage(this)" />
+                <span asp-validation-for="MasterAboutChefFile" class="text-danger"></span>
+                <input type="hidden" asp-for="MasterAboutChefImageUrl" />
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <div class="mt-3">
+                    <img id="chef" src="@(string.IsNullOrEmpty(Model.MasterAboutChefImageUrl) ? "" : Url.Content("~/Pictures/MasterAbout/" + Model.MasterAboutChefImageUrl))"
+                         class="img-thumbnail rounded-circle" style="max-height: 70px; max-width:70px;" alt="About Image" />
+                </div>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutChefTitle" class="form-label"></label>
+                <input asp-for="MasterAboutChefTitle" class="form-control" />
+                <span asp-validation-for="MasterAboutChefTitle" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutChefBreef" class="form-label"></label>
+                <input asp-for="MasterAboutChefBreef" class="form-control" />
+                <span asp-validation-for="MasterAboutChefBreef" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutDate" class="form-label"></label>
+                <input asp-for="MasterAboutDate" class="form-control" />
+                <span asp-validation-for="MasterAboutDate" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutFile1" class="form-label"></label>
+                <input asp-for="MasterAboutFile1" class="form-control" onchange="previewaboutImage1(this)" />
+                <span asp-validation-for="MasterAboutFile1" class="text-danger"></span>
+                <input type="hidden" asp-for="MasterAboutImageUrl1" />
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <div class="mt-3">
+                    <img id="aboutImage1" src="@(string.IsNullOrEmpty(Model.MasterAboutImageUrl1) ? "" : Url.Content("~/Pictures/MasterAbout/" + Model.MasterAboutImageUrl1))"
+                         class="img-thumbnail" style="max-height: 70px; max-width:70px;" alt="About Image" />
+                </div>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterAboutFile2" class="form-label"></label>
+                <input asp-for="MasterAboutFile2" class="form-control" onchange="previewaboutImage2(this)" />
+                <span asp-validation-for="MasterAboutFile2" class="text-danger"></span>
+                <input type="hidden" asp-for="MasterAboutImageUrl2" />
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <div class="mt-3">
+                    <img id="aboutImage2" src="@(string.IsNullOrEmpty(Model.MasterAboutImageUrl2) ? "" : Url.Content("~/Pictures/MasterAbout/" + Model.MasterAboutImageUrl2))"
+                         class="img-thumbnail" style="max-height: 70px; max-width:70px;" alt="About Image" />
+                </div>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+    </div>
+    <div class="text-end m-3">
+        <input type="submit" value="Save" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-success">Back to List</a>
+    </div>
+</form>
+
+<script>
+    function previewchefImage(input) {
+        const chef = document.getElementById('chef');
+        const file = input.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                chef.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function previewaboutImage1(input) {
+        const aboutImage1 = document.getElementById('aboutImage1');
+        const file = input.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                aboutImage1.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function previewaboutImage2(input) {
+        const aboutImage2 = document.getElementById('aboutImage2');
+        const file = input.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                aboutImage2.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+</script>

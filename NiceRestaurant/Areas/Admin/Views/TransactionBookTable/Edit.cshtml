@@ -1,0 +1,83 @@
+﻿@model NiceRestaurant.Areas.Admin.ViewModels.TransactionBookTableViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="text-start">
+            <h1 class="fw-bolder">Edit BookTable</h1>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="TransactionBookTableId" />
+    <input type="hidden" asp-for="CreateUser" />
+    <input type="hidden" asp-for="CreateDate" />
+    <div class="row m-0">
+        <div class="col-4">
+            <div class="form-group">
+                <label asp-for="TransactionBookTableName" class="form-label"></label>
+                <input asp-for="TransactionBookTableName" class="form-control" />
+                <span asp-validation-for="TransactionBookTableName" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="TransactionBookTableEmail" class="form-label"></label>
+                <input asp-for="TransactionBookTableEmail" class="form-control" />
+                <span asp-validation-for="TransactionBookTableEmail" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="TransactionBookTableMobileNumber" class="form-label"></label>
+                <input asp-for="TransactionBookTableMobileNumber" class="form-control" />
+                <span asp-validation-for="TransactionBookTableMobileNumber" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="TransactionBookTableNumberOfGuests" class="form-label"></label>
+                <select asp-for="TransactionBookTableNumberOfGuests" class="form-control">
+                    <option value="">Number of guests</option>
+                    <option value="1">1 Person</option>
+                    <option value="2">2 People</option>
+                    <option value="3">3 People</option>
+                    <option value="4">4 People</option>
+                    <option value="5">5 People</option>
+                    <option value="6">6+ People</option>
+                </select>
+                <span asp-validation-for="TransactionBookTableMobileNumber" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="TransactionBookTableDate" class="form-label"></label>
+                <input asp-for="TransactionBookTableDate" class="form-control" />
+                <span asp-validation-for="TransactionBookTableDate" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="TransactionBookTableTime" class="form-label"></label>
+                <input asp-for="TransactionBookTableTime" class="form-control" />
+                <span asp-validation-for="TransactionBookTableTime" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="TransactionBookTableSpecialRequests" class="form-label"></label>
+                <textarea asp-for="TransactionBookTableSpecialRequests" class="form-control"></textarea>
+                <span asp-validation-for="TransactionBookTableSpecialRequests" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="text-end m-3">
+            <input type="submit" value="Save" class="btn btn-primary" />
+            <a asp-action="Index" class="btn btn-success">Back to List</a>
+        </div>
+    </div>
+</form>

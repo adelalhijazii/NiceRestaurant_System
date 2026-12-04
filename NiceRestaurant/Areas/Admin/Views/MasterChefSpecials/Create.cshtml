@@ -1,0 +1,59 @@
+﻿@model NiceRestaurant.Areas.Admin.ViewModels.MasterChefSpecialsViewModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="text-start">
+            <h1 class="fw-bolder">New ChefSpecials</h1>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input asp-for="MasterChefSpecialsId" class="form-control" type="hidden" value="0" />
+    <div class="row m-0">
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterChefSpecialsTitle" class="form-label"></label>
+                <input asp-for="MasterChefSpecialsTitle" class="form-control" placeholder="Enter Title" />
+                <span asp-validation-for="MasterChefSpecialsTitle" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterChefSpecialsBreef" class="form-label"></label>
+                <input asp-for="MasterChefSpecialsBreef" class="form-control" placeholder="Enter Breef" />
+                <span asp-validation-for="MasterChefSpecialsBreef" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterChefSpecialsPrice" class="form-label"></label>
+                <input asp-for="MasterChefSpecialsPrice" class="form-control" placeholder="Enter Price" />
+                <span asp-validation-for="MasterChefSpecialsPrice" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterChefSpecialsNote" class="form-label"></label>
+                <input asp-for="MasterChefSpecialsNote" class="form-control" placeholder="Enter Note" />
+                <span asp-validation-for="MasterChefSpecialsNote" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterChefSpecialsFile" class="form-label"></label>
+                <input asp-for="MasterChefSpecialsFile" type="file" class="form-control" />
+                <span asp-validation-for="MasterChefSpecialsFile" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="text-end m-3">
+        <input type="submit" value="Create" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-success">Back to List</a>
+    </div>
+</form>

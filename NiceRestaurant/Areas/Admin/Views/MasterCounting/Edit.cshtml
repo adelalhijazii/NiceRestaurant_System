@@ -1,0 +1,55 @@
+﻿@model NiceRestaurant.Areas.Admin.ViewModels.MasterCountingViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="text-start">
+            <h1 class="fw-bolder">Edit Counting</h1>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="MasterCountingId" />
+    <input type="hidden" asp-for="CreateUser" />
+    <input type="hidden" asp-for="CreateDate" />
+    <div class="row m-0">
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterCountingYearsExperience" class="form-label"></label>
+                <textarea asp-for="MasterCountingYearsExperience" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="MasterCountingYearsExperience" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterCountingExpertChefs" class="form-label"></label>
+                <textarea asp-for="MasterCountingExpertChefs" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="MasterCountingExpertChefs" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterCountingCulinaryAwards" class="form-label"></label>
+                <textarea asp-for="MasterCountingCulinaryAwards" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="MasterCountingCulinaryAwards" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterCountingHappyCustomers" class="form-label"></label>
+                <textarea asp-for="MasterCountingHappyCustomers" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="MasterCountingHappyCustomers" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="text-end m-3">
+        <input type="submit" value="Save" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-success">Back to List</a>
+    </div>
+</form>

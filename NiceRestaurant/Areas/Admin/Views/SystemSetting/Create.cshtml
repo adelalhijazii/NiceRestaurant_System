@@ -1,0 +1,87 @@
+﻿@model NiceRestaurant.Areas.Admin.ViewModels.SystemSettingViewModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="text-start">
+            <h1 class="fw-bolder">New SystemSetting</h1>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input asp-for="SystemSettingId" class="form-control" type="hidden" value="0" />
+    <div class="row m-0">
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="SystemSettingLogoImageUrl" class="form-label"></label>
+                <textarea asp-for="SystemSettingLogoImageUrl" class="form-control" rows="2" placeholder="Enter LogoImageUrl"></textarea>
+                <span asp-validation-for="SystemSettingLogoImageUrl" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="SystemSettingTitle" class="form-label"></label>
+                <input asp-for="SystemSettingTitle" class="form-control" placeholder="Enter Title" />
+                <span asp-validation-for="SystemSettingTitle" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="SystemSettingBreef" class="form-label"></label>
+                <input asp-for="SystemSettingBreef" class="form-control" placeholder="Enter Breef" />
+                <span asp-validation-for="SystemSettingBreef" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="SystemSettingDescription" class="form-label"></label>
+                <textarea asp-for="SystemSettingDescription" class="form-control" rows="3" placeholder="Enter Description"></textarea>
+                <span asp-validation-for="SystemSettingDescription" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="SystemSettingOpenDate" class="form-label"></label>
+                <textarea asp-for="SystemSettingOpenDate" class="form-control" rows="2" placeholder="Enter OpenDate"></textarea>
+                <span asp-validation-for="SystemSettingOpenDate" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="SystemSettingBookTableUrl" class="form-label"></label>
+                <textarea asp-for="SystemSettingBookTableUrl" class="form-control" rows="2" placeholder="Enter BookTableUrl"></textarea>
+                <span asp-validation-for="SystemSettingBookTableUrl" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="SystemSettingMenuUrl" class="form-label"></label>
+                <textarea asp-for="SystemSettingMenuUrl" class="form-control" rows="2" placeholder="Enter MenuUrl"></textarea>
+                <span asp-validation-for="SystemSettingMenuUrl" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="SystemSettingSocialMedium" class="form-label"></label>
+                <textarea asp-for="SystemSettingSocialMedium" class="form-control" rows="2" placeholder="Enter SocialMedium"></textarea>
+                <span asp-validation-for="SystemSettingSocialMedium" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="SystemSettingCopyRight" class="form-label"></label>
+                <textarea asp-for="SystemSettingCopyRight" class="form-control" rows="2" placeholder="Enter CopyRight"></textarea>
+                <span asp-validation-for="SystemSettingCopyRight" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="text-end m-3">
+        <input type="submit" value="Create" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-success">Back to List</a>
+    </div>
+</form>

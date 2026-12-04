@@ -1,0 +1,85 @@
+﻿@model NiceRestaurant.Areas.Admin.ViewModels.MasterFindUsViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="text-start">
+            <h1 class="fw-bolder">Edit FindUs</h1>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="MasterFindUsId" />
+    <input type="hidden" asp-for="CreateUser" />
+    <input type="hidden" asp-for="CreateDate" />
+    <div class="row m-0">
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterFindUsOurLocationIcon" class="form-label"></label>
+                <input asp-for="MasterFindUsOurLocationIcon" class="form-control" />
+                <span asp-validation-for="MasterFindUsOurLocationIcon" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterFindUsOurLocationDescription" class="form-label"></label>
+                <textarea asp-for="MasterFindUsOurLocationDescription" class="form-control"> </textarea>
+                <span asp-validation-for="MasterFindUsOurLocationDescription" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterFindUsReservationsIcon" class="form-label"></label>
+                <input asp-for="MasterFindUsReservationsIcon" class="form-control" />
+                <span asp-validation-for="MasterFindUsReservationsIcon" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterFindUsReservationsDescription" class="form-label"></label>
+                <textarea asp-for="MasterFindUsReservationsDescription" class="form-control"> </textarea>
+                <span asp-validation-for="MasterFindUsReservationsDescription" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterFindUsHoursIcon" class="form-label"></label>
+                <input asp-for="MasterFindUsHoursIcon" class="form-control" />
+                <span asp-validation-for="MasterFindUsHoursIcon" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterFindUsHoursDescription" class="form-label"></label>
+                <textarea asp-for="MasterFindUsHoursDescription" class="form-control"> </textarea>
+                <span asp-validation-for="MasterFindUsHoursDescription" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3"></div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterFindUsMakeReservationUrl" class="form-label"></label>
+                <input asp-for="MasterFindUsMakeReservationUrl" class="form-control" />
+                <span asp-validation-for="MasterFindUsMakeReservationUrl" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-4 mb-3">
+            <div class="form-group">
+                <label asp-for="MasterFindUsContactUsUrl" class="form-label"></label>
+                <input asp-for="MasterFindUsContactUsUrl" class="form-control" />
+                <span asp-validation-for="MasterFindUsContactUsUrl" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="text-end m-3">
+        <input type="submit" value="Save" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-success">Back to List</a>
+    </div>
+</form>
